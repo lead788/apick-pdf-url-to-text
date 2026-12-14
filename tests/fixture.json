@@ -1,0 +1,36 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "https://example.com/report.pdf"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/web_parse_pdf": {
+      "title": "분기 보고서",
+      "pages": 12,
+      "text": "1분기 실적 요약 ...",
+      "cost": 30
+    }
+  },
+  "expect": {
+    "제목": "분기 보고서",
+    "쪽수": 12
+  },
+  "expectedRows": [
+    {
+      "입력값": "https://example.com/report.pdf",
+      "제목": "분기 보고서",
+      "쪽수": 12,
+      "글자 수": 13,
+      "저장 파일": "out\\pdf-url-to-text_https_example.com_report.pdf.txt",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/web_parse_pdf"
+  ],
+  "expectedFirstParams": {
+    "url": "https://example.com/report.pdf"
+  }
+}

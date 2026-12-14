@@ -1,0 +1,62 @@
+{
+  "id": "apick-pdf-url-to-text",
+  "bin": "pdf-url-to-text",
+  "title": "PDF 주소 → 텍스트 추출",
+  "description": "인터넷에 올라간 PDF 의 본문 텍스트를 추출해 .txt 로 저장하고 쪽수·글자 수를 정리합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_parse_pdf",
+      "params": {
+        "url": "{input}"
+      },
+      "saveText": {
+        "path": [
+          "text",
+          "markdown",
+          "content"
+        ],
+        "ext": "txt"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "제목",
+      "path": [
+        "title",
+        "metadata.title"
+      ]
+    },
+    {
+      "name": "쪽수",
+      "path": [
+        "pages",
+        "page_count",
+        "metadata.pages"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "글자 수",
+      "path": [
+        "text",
+        "markdown",
+        "content"
+      ],
+      "fmt": "len"
+    },
+    {
+      "name": "저장 파일",
+      "path": [
+        "저장파일"
+      ]
+    }
+  ]
+}
